@@ -7,6 +7,10 @@ import { AnimateIn } from "@/components/ui/animate-in";
 import { SectionLabel } from "@/components/ui/section-label";
 import { MSG_MAX, validate, type Field } from "@/lib/contact-validation";
 
+// Web3Forms access keys are public by design (client-side only; their free plan blocks server-side calls).
+// Restrict the key to your domain in the Web3Forms dashboard.
+const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "";
+
 type Status = "idle" | "loading" | "success" | "error";
 type Errors = Partial<Record<Field, string>>;
 
@@ -268,13 +272,25 @@ export function Contact() {
     }
     // Honeypot: bots fill it in, real users never see it
     if ((e.currentTarget.elements.namedItem("botcheck") as HTMLInputElement | null)?.value) return;
+    if (!WEB3FORMS_KEY) {
+      console.error("Contact form: NEXT_PUBLIC_WEB3FORMS_KEY is not set. Add it to .env (see .env.example) and restart the dev server.");
+      setStatus("error");
+      return;
+    }
     setStatus("loading");
 
     const name = values.name.trim();
-    const data = { name, email: values.email.trim(), message: values.message.trim() };
+    const data = {
+      access_key: WEB3FORMS_KEY,
+      name,
+      email: values.email.trim(),
+      message: values.message.trim(),
+      subject: `Portfolio Contact: ${name}`,
+      from_name: "Riya Portfolio",
+    };
 
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(data),

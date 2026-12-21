@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { animate, motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { nav } from "@/lib/data";
@@ -25,6 +25,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
+  const navigating = useRef(false); // true while a nav click is scrolling: the observer must not flip the highlight
   const { scrollY, scrollYProgress } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (v) => {
@@ -40,7 +41,7 @@ export function Navbar() {
       if (!el) return;
       const obs = new IntersectionObserver(
         ([entry]) => {
-          if (entry.isIntersecting) setActive(id);
+          if (entry.isIntersecting && !navigating.current) setActive(id);
         },
         { rootMargin: "-40% 0px -55% 0px" }
       );
@@ -64,18 +65,39 @@ export function Navbar() {
     if (!el) return;
     setActive(id); // highlight right away instead of waiting for the scroll to arrive
 
-    const from = window.scrollY;
-    const to = id === "top" ? 0 : el.getBoundingClientRect().top + from;
+    const target = () => (id === "top" ? 0 : el.getBoundingClientRect().top + window.scrollY);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      window.scrollTo({ top: to, behavior: "instant" });
+      window.scrollTo({ top: target(), behavior: "instant" });
       return;
     }
-    // Fixed-length tween: the page is several screens tall, native smooth scroll crawls across it
-    animate(from, to, {
-      duration: Math.min(0.9, 0.3 + Math.abs(to - from) / 9000),
-      ease: [0.65, 0, 0.35, 1],
-      onUpdate: (y) => window.scrollTo({ top: y, behavior: "instant" }),
-    });
+
+    const run = (from: number, duration: number) =>
+      animate(0, 1, {
+        duration,
+        ease: [0.65, 0, 0.35, 1],
+        onUpdate: (t) => window.scrollTo({ top: from + (target() - from) * t, behavior: "instant" }),
+      });
+
+    navigating.current = true;
+    const end = target();
+    const start = window.scrollY;
+    const reach = window.innerHeight * 1.2;
+    const main = document.querySelector("main");
+
+    (async () => {
+      if (main && Math.abs(end - start) > reach) {
+        // Long jump: dip the page, hop past the pinned hero and sticky Projects while it is dimmed,
+        // then glide the last stretch into place as it fades back in.
+        await animate(main, { opacity: 0.15 }, { duration: 0.14, ease: "easeIn" });
+        const from = end - Math.sign(end - start) * reach;
+        window.scrollTo({ top: from, behavior: "instant" });
+        animate(main, { opacity: 1 }, { duration: 0.4, ease: "easeOut" });
+        await run(from, 0.5);
+      } else {
+        await run(start, 0.5);
+      }
+      navigating.current = false;
+    })();
   };
 
   return (
