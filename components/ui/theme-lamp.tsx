@@ -67,37 +67,36 @@ function usePendulum() {
 // ── Brass ball-chain pull (drag down or click) ───────────────────────────────
 function PullCord({ length, onPull, on }: { length: number; onPull: (r?: DOMRect) => void; on: boolean }) {
   const ref = useRef<HTMLButtonElement>(null);
-  const y = useMotionValue(0);
+  // How far the chain is stretched. The string grows from its fixed top, so the chain stays
+  // attached to the shade while the ball travels down (instead of the whole cord sliding away).
+  const stretch = useMotionValue(0);
+  const height = useTransform(stretch, (v) => length + v);
 
   const pull = () => {
-    animate(y, [0, 14, 0], { duration: 0.45, ease: "easeOut" });
+    animate(stretch, [stretch.get(), 14, 0], { duration: 0.45, ease: "easeOut" });
     onPull(ref.current?.getBoundingClientRect());
   };
 
   return (
-    <motion.div style={{ y }}>
-      <motion.button
-        ref={ref}
-        type="button"
-        onClick={pull}
-        drag="y"
-        dragConstraints={{ top: 0, bottom: 0 }}
-        dragElastic={{ top: 0, bottom: 0.6 }}
-        dragSnapToOrigin
-        onDragEnd={(_, info) => {
-          if (info.offset.y > 18) pull();
-        }}
-        aria-label={on ? "Pull the chain to switch to dark mode" : "Pull the chain to switch to light mode"}
-        title={on ? "Pull for dark" : "Pull for light"}
-        className="group flex cursor-grab touch-none flex-col items-center active:cursor-grabbing"
-      >
-        <span
-          className="w-[3px] bg-[radial-gradient(circle,#d9b779_38%,#7a5a2e_55%,transparent_62%)] [background-size:3px_3.5px]"
-          style={{ height: length }}
-        />
-        <span className="-mt-px h-2.5 w-2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#f6dfae,#c9a36a_45%,#6f5228)] ring-1 ring-black/20 transition-transform group-hover:scale-125" />
-      </motion.button>
-    </motion.div>
+    <motion.button
+      ref={ref}
+      type="button"
+      onTap={pull}
+      onPan={(_, info) => stretch.set(Math.max(0, Math.min(18, info.offset.y * 0.6)))}
+      onPanEnd={(_, info) => {
+        if (info.offset.y > 18) pull();
+        else animate(stretch, 0, { type: "spring", stiffness: 400, damping: 18 });
+      }}
+      aria-label={on ? "Pull the chain to switch to dark mode" : "Pull the chain to switch to light mode"}
+      title={on ? "Pull for dark" : "Pull for light"}
+      className="group flex cursor-grab touch-none flex-col items-center active:cursor-grabbing"
+    >
+      <motion.span
+        className="w-[3px] bg-[radial-gradient(circle,#d9b779_38%,#7a5a2e_55%,transparent_62%)] [background-size:3px_3.5px]"
+        style={{ height }}
+      />
+      <span className="-mt-px h-2.5 w-2 rounded-full bg-[radial-gradient(circle_at_35%_30%,#f6dfae,#c9a36a_45%,#6f5228)] ring-1 ring-black/20 transition-transform group-hover:scale-125" />
+    </motion.button>
   );
 }
 
@@ -243,7 +242,7 @@ export function HangingLamp() {
             initial={false}
             animate={{ opacity: on ? [0, 0.85, 0.3, 1, 0.7, 1] : 0 }}
             transition={{ duration: on ? 0.6 : 0.4, times: on ? [0, 0.12, 0.24, 0.4, 0.55, 1] : undefined }}
-            className="absolute left-1/2 top-[94px] h-[30vh] w-[15vw] max-w-[220px] -translate-x-1/2 bg-[linear-gradient(180deg,rgba(253,230,138,0.34),rgba(253,230,138,0.1)_45%,transparent_85%)] [clip-path:polygon(45%_0,55%_0,100%_100%,0_100%)] [mask-image:linear-gradient(90deg,transparent,#000_30%,#000_70%,transparent)]"
+            className="absolute left-1/2 top-[90px] h-[30vh] w-[15vw] max-w-[220px] -translate-x-1/2 bg-[linear-gradient(180deg,rgba(253,230,138,0.34),rgba(253,230,138,0.1)_45%,transparent_85%)] [clip-path:polygon(45%_0,55%_0,100%_100%,0_100%)] [mask-image:linear-gradient(90deg,transparent,#000_30%,#000_70%,transparent)]"
           >
             {on &&
               DUST.map((d, i) => (
@@ -260,7 +259,7 @@ export function HangingLamp() {
           {/* pull chain trails slightly behind the swing */}
           <motion.div
             style={{ rotate: cordLag, transformOrigin: "50% 0%" }}
-            className="pointer-events-auto absolute left-[calc(50%+12px)] top-[90px]"
+            className="pointer-events-auto absolute left-[calc(50%+12px)] top-[84px]"
           >
             <PullCord length={24} on={on} onPull={pull} />
           </motion.div>

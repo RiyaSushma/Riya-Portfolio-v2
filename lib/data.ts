@@ -35,7 +35,8 @@ export const about = {
 export const experiences = [
   {
     id: "relinns-full",
-    logo: "/companies/botpenguin.ico",
+    logo: "/companies/relinns.svg", // employer
+    product: "/companies/botpenguin.ico", // the Relinns product this role worked on
     company: "Relinns Technologies (BotPenguin)",
     role: "Associate Software Developer",
     period: "Aug 2025 – Dec 2026",

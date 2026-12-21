@@ -33,6 +33,7 @@ type Exp = (typeof experiences)[number];
 // ── Node on the line (company logo) ──────────────────────────────────────────
 function Node({ exp }: { exp: Exp }) {
   const full = exp.type === "Full-time";
+  const product = "product" in exp ? exp.product : undefined;
   return (
     <motion.div
       initial={{ scale: 0.6, opacity: 0 }}
@@ -47,6 +48,15 @@ function Node({ exp }: { exp: Exp }) {
       <span className="grid size-full place-items-center overflow-hidden rounded-xl bg-snow">
         <Image src={exp.logo} alt={`${exp.company} logo`} width={26} height={26} unoptimized className="size-[26px] object-contain" />
       </span>
+      {/* product badge: the BotPenguin platform built by the employer */}
+      {product && (
+        <span
+          className="absolute -bottom-2 -right-2 grid size-[22px] place-items-center rounded-full border border-[var(--line-strong)] bg-snow"
+          title="BotPenguin (a Relinns product)"
+        >
+          <Image src={product} alt="BotPenguin logo" width={14} height={14} unoptimized className="size-3.5 object-contain" />
+        </span>
+      )}
     </motion.div>
   );
 }
@@ -54,8 +64,26 @@ function Node({ exp }: { exp: Exp }) {
 // ── Card ─────────────────────────────────────────────────────────────────────
 function Card({ exp, side }: { exp: Exp; side: "left" | "right" }) {
   const [all, setAll] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const extra = exp.highlights.length - VISIBLE;
   const list = all ? exp.highlights : exp.highlights.slice(0, VISIBLE);
+
+  // Collapsing shrinks the card and drags the button up the page. Pin the button to its on-screen
+  // position for the length of the collapse so it stays under the cursor instead of jumping away.
+  const toggle = () => {
+    const btn = toggleRef.current;
+    if (all && btn) {
+      const top = btn.getBoundingClientRect().top;
+      const end = performance.now() + 450;
+      const hold = () => {
+        const drift = btn.getBoundingClientRect().top - top;
+        if (Math.abs(drift) > 0.5) window.scrollTo({ top: window.scrollY + drift, behavior: "instant" });
+        if (performance.now() < end) requestAnimationFrame(hold);
+      };
+      requestAnimationFrame(hold);
+    }
+    setAll((v) => !v);
+  };
 
   return (
     <motion.article
@@ -95,8 +123,9 @@ function Card({ exp, side }: { exp: Exp; side: "left" | "right" }) {
 
       {extra > 0 && (
         <button
+          ref={toggleRef}
           type="button"
-          onClick={() => setAll((v) => !v)}
+          onClick={toggle}
           className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--violet)] transition-colors hover:text-white"
         >
           {all ? "Show less" : `Show all ${exp.highlights.length}`}
