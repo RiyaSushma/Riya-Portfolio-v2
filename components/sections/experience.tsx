@@ -62,7 +62,7 @@ function Node({ exp }: { exp: Exp }) {
 }
 
 // ── Card ─────────────────────────────────────────────────────────────────────
-function Card({ exp, side }: { exp: Exp; side: "left" | "right" }) {
+function Card({ exp, side }: { exp: Exp; side: "left" | "right" | "mobile" }) {
   const [all, setAll] = useState(false);
   const toggleRef = useRef<HTMLButtonElement>(null);
   const extra = exp.highlights.length - VISIBLE;
@@ -87,8 +87,9 @@ function Card({ exp, side }: { exp: Exp; side: "left" | "right" }) {
 
   return (
     <motion.article
-      initial={{ opacity: 0, x: side === "left" ? -40 : 40 }}
-      whileInView={{ opacity: 1, x: 0 }}
+      // mobile slides up instead of sideways, so it never pokes past the screen edge
+      initial={side === "mobile" ? { opacity: 0, y: 24 } : { opacity: 0, x: side === "left" ? -40 : 40 }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
       viewport={{ once: true, margin: "-80px" }}
       transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
       className="rounded-3xl border border-white/[0.08] bg-panel p-6 transition-colors duration-300 hover:border-white/15 sm:p-7"
@@ -224,7 +225,7 @@ export function Experience() {
                   {/* right column (desktop) / only column (mobile) */}
                   <div>
                     <div className="md:hidden">
-                      <Card exp={exp} side="right" />
+                      <Card exp={exp} side="mobile" />
                     </div>
                     <div className="hidden md:block">
                       {left ? <DateSide exp={exp} align="left" /> : <Card exp={exp} side="right" />}

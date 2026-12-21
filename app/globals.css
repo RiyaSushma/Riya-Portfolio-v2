@@ -160,6 +160,9 @@
 }
 
 html {
+  /* clip (not hidden): stops off-screen decoration from widening the mobile viewport
+     without turning html/body into scroll containers, so position: sticky keeps working */
+  overflow-x: clip;
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -168,7 +171,7 @@ html {
 body {
   background: var(--bg);
   color: var(--ink);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 ::selection {
