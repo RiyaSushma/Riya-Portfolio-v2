@@ -5,38 +5,10 @@ import { AnimatePresence, motion } from "framer-motion";
 import { hero } from "@/lib/data";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { SectionLabel } from "@/components/ui/section-label";
-
-// Get your free access key at https://web3forms.com - paste it in .env.local as NEXT_PUBLIC_WEB3FORMS_KEY
-const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "";
+import { MSG_MAX, validate, type Field } from "@/lib/contact-validation";
 
 type Status = "idle" | "loading" | "success" | "error";
-type Field = "name" | "email" | "message";
 type Errors = Partial<Record<Field, string>>;
-
-const MSG_MAX = 1000;
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-const NAME_BAD = /[\d<>@#$%^&*()_=+[\]{}|\\/:;"~`!?]/;
-
-function validate(field: Field, raw: string): string | undefined {
-  const v = raw.trim();
-  if (field === "name") {
-    if (!v) return "Please enter your name.";
-    if (v.length < 2) return "Name must be at least 2 characters.";
-    if (v.length > 60) return "Name must be 60 characters or fewer.";
-    if (NAME_BAD.test(v)) return "Name can't contain numbers or special characters.";
-  }
-  if (field === "email") {
-    if (!v) return "Please enter your email address.";
-    if (v.length > 100) return "Email must be 100 characters or fewer.";
-    if (!EMAIL_RE.test(v)) return "Enter a valid email, like you@example.com.";
-  }
-  if (field === "message") {
-    if (!v) return "Please write a message.";
-    if (v.length < 10) return "Message must be at least 10 characters.";
-    if (v.length > MSG_MAX) return `Message must be ${MSG_MAX} characters or fewer.`;
-  }
-  return undefined;
-}
 
 // ── Celebration (whole card) ─────────────────────────────────────────────────
 type Shape = "rect" | "circle" | "strip" | "tri" | "star";
@@ -296,25 +268,13 @@ export function Contact() {
     }
     // Honeypot: bots fill it in, real users never see it
     if ((e.currentTarget.elements.namedItem("botcheck") as HTMLInputElement | null)?.value) return;
-    if (!WEB3FORMS_KEY) {
-      console.error("Contact form: NEXT_PUBLIC_WEB3FORMS_KEY is not set. Add it to .env (see .env.example) and restart the dev server.");
-      setStatus("error");
-      return;
-    }
     setStatus("loading");
 
     const name = values.name.trim();
-    const data = {
-      access_key: WEB3FORMS_KEY,
-      name,
-      email: values.email.trim(),
-      message: values.message.trim(),
-      subject: `Portfolio Contact: ${name}`,
-      from_name: "Riya Portfolio",
-    };
+    const data = { name, email: values.email.trim(), message: values.message.trim() };
 
     try {
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(data),
