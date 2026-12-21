@@ -40,13 +40,58 @@ function Typewriter({ words }: { words: string[] }) {
   );
 }
 
+// ── Mobile / tablet visual (lg:hidden) ──────────────────────────────────────
+// Phones: centred above the text. Tablets: right-hand column beside the text.
+// CSS-only motion and a fixed-size, small-srcset photo, so it adds almost nothing to LCP/CLS.
+const MOBILE_CHIPS = [
+  { label: "Full-Stack", sub: "React · Next.js · Node", dot: "var(--violet)" },
+  { label: "SaaS at scale", sub: "80,000+ businesses", dot: "var(--pink)" },
+];
+
+function MobileVisual() {
+  return (
+    <div className="order-first flex flex-col items-center gap-5 sm:order-none lg:hidden">
+      <div className="relative rounded-full p-[3px]">
+        <span className="border-beam absolute inset-0 rounded-full" aria-hidden="true" />
+        <Image
+          src="/riya.avif"
+          alt="Riya"
+          width={224}
+          height={224}
+          sizes="(min-width: 640px) 224px, 112px"
+          loading="eager"
+          className="relative size-28 rounded-full object-cover object-top sm:size-56"
+        />
+        <span
+          className="absolute bottom-1.5 right-1.5 size-4 rounded-full border-[3px] border-[var(--bg)] bg-emerald-400 sm:bottom-5 sm:right-5 sm:size-5"
+          title="Available for work"
+        />
+      </div>
+      <ul className="flex flex-wrap justify-center gap-1.5 sm:flex-col sm:items-stretch sm:gap-2">
+        {MOBILE_CHIPS.map((c) => (
+          <li
+            key={c.label}
+            className="flex items-center gap-2 rounded-xl border border-[var(--line-strong)] bg-[var(--surface)] px-2.5 py-1.5 sm:gap-2.5 sm:px-3 sm:py-2"
+          >
+            <span className="size-2 shrink-0 rounded-full" style={{ background: c.dot }} />
+            <span>
+              <span className="block text-[12px] font-medium leading-tight text-[var(--ink)] sm:text-[13px]">{c.label}</span>
+              <span className="block font-mono text-[10px] text-[var(--muted)] sm:text-[10.5px]">{c.sub}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 // ── Hero Section ─────────────────────────────────────────────────────────────
 // Pure presentational component - scroll transforms are applied by TransitionZone.
 export function Hero() {
   return (
     <section
       id="top"
-      className="relative h-full flex items-center pt-24 overflow-hidden"
+      className="relative flex min-h-[100svh] items-center overflow-hidden pt-20 lg:h-full lg:min-h-0 lg:pt-24"
     >
       <div
         className="absolute inset-0 opacity-40"
@@ -86,18 +131,18 @@ export function Hero() {
         />
       </div>
 
-      <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-8 py-20 sm:py-32 w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-[0.9fr_1.1fr] gap-16 items-center">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-10 sm:px-8 sm:py-16 lg:py-32">
+        <div className="grid grid-cols-1 items-center gap-8 sm:grid-cols-[1fr_auto] sm:gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
 
           {/* ── Left: text content ── */}
-          <div>
+          <div className="max-sm:text-center">
 
             {/* Greeting pill */}
             <motion.div
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: EASE, delay: 0.1 }}
-              className="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-[var(--line-strong)] bg-[var(--surface)] mb-8"
+              className="mb-6 inline-flex items-center gap-3 rounded-full border border-[var(--line-strong)] bg-[var(--surface)] px-4 py-2 lg:mb-8"
             >
               <span className="w-2 h-2 rounded-full bg-[var(--violet)] animate-pulse" />
               <span className="font-mono text-xs text-[var(--muted)] tracking-widest uppercase">
@@ -113,7 +158,8 @@ export function Hero() {
                   font-light
                   tracking-normal
                   leading-[0.82]
-                  text-[clamp(90px,12vw,170px)]
+                  text-[clamp(76px,20vw,128px)]
+                  lg:text-[clamp(90px,12vw,170px)]
                   "
               >
                 <span className="text-[var(--ink)]">{hero.name}</span>
@@ -122,7 +168,7 @@ export function Hero() {
 
             {/* Typewriter role */}
             <motion.div
-              className="flex items-center gap-3 font-mono text-[15px] text-[var(--muted)] mb-8"
+              className="mb-6 flex flex-wrap items-center gap-x-3 gap-y-1 max-sm:justify-center font-mono text-[13px] text-[var(--muted)] sm:text-[15px] lg:mb-8"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 0.5 }}
@@ -134,7 +180,7 @@ export function Hero() {
 
             {/* Tagline */}
             <motion.p
-              className="text-[17px] text-[var(--ink-2)] leading-relaxed max-w-lg mb-10"
+              className="mb-8 max-w-lg text-[15px] max-sm:mx-auto leading-relaxed text-[var(--ink-2)] sm:text-[17px] lg:mb-10"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: EASE, delay: 0.6 }}
@@ -144,7 +190,7 @@ export function Hero() {
 
             {/* CTAs */}
             <motion.div
-              className="flex items-center flex-wrap gap-4"
+              className="flex flex-wrap items-center gap-3 max-sm:justify-center sm:gap-4"
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: EASE, delay: 0.75 }}
@@ -206,7 +252,7 @@ export function Hero() {
 
             {/* Stats row */}
             <motion.div
-              className="mt-12 sm:mt-10 pt-8 sm:pt-6 border-t border-[var(--line)] grid grid-cols-3 gap-0 w-fit"
+              className="mt-12 sm:mt-10 pt-8 sm:pt-6 border-t border-[var(--line)] grid grid-cols-3 gap-0 w-fit max-sm:mx-auto max-sm:text-left"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.6, delay: 1 }}
@@ -224,6 +270,8 @@ export function Hero() {
               ))}
             </motion.div>
           </div>
+
+          <MobileVisual />
 
           {/* ── Right: blob photo + floating badges ── */}
           <motion.div
@@ -247,7 +295,8 @@ export function Hero() {
 
             {/* Photo clipped to oval shape */}
             <div className="hero-photo-wrap">
-              <Image src="/riya.avif" alt="Riya" fill className="object-cover object-top" priority />
+              {/* sizes: phones/tablets (where this block is hidden) pick the tiniest candidate */}
+              <Image src="/riya.avif" alt="Riya" fill sizes="(min-width: 1024px) 500px, 1px" className="object-cover object-top" priority />
             </div>
 
             {/* Badge A - Full-Stack, top right */}

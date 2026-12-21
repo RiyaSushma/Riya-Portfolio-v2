@@ -37,35 +37,23 @@ export function TransitionZone() {
   );
 
   return (
-    <div ref={containerRef} style={{ height: "350vh", position: "relative" }}>
+    // Below lg the hero and focal simply stack in normal flow: no pinned 350vh track, no scaling
+    // layer (less scroll work on phones and tablets). The motion values still exist but the
+    // max-lg:! overrides neutralise their inline styles.
+    <div ref={containerRef} className="relative flex flex-col lg:block lg:h-[350vh]">
 
       {/* ── Layer 1: Focal - always underneath at z-10 ────────────────── */}
-      <div
-        style={{
-          position: "sticky",
-          top: 0,
-          height: "100vh",
-          zIndex: 10,
-          overflow: "hidden",
-        }}
-      >
+      <div className="relative z-10 h-[100svh] overflow-hidden lg:sticky lg:top-0 lg:h-screen">
         <Focal scrollYProgress={scrollYProgress} />
       </div>
 
       {/* ── Layer 2: Hero - covers focal entirely at scroll=0 ─────────── */}
       {/* marginTop: -100vh pulls it back to overlap layer 1 exactly       */}
-      <div
-        style={{
-          position: "sticky",
-          top: 0,
-          height: "100vh",
-          zIndex: 50,
-          marginTop: "-100vh",
-        }}
-      >
+      <div className="relative z-50 order-first lg:sticky lg:top-0 lg:-mt-[100vh] lg:h-screen">
         {/* This motion.div IS the viewport layer that transforms.
             overflow:hidden + borderRadius = the "card shrinking" illusion. */}
         <motion.div
+          className="max-lg:![transform:none] max-lg:!rounded-none max-lg:!opacity-100 max-lg:!shadow-none"
           style={{
             width: "100%",
             height: "100%",

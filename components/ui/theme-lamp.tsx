@@ -89,7 +89,7 @@ function PullCord({ length, onPull, on }: { length: number; onPull: (r?: DOMRect
       }}
       aria-label={on ? "Pull the chain to switch to dark mode" : "Pull the chain to switch to light mode"}
       title={on ? "Pull for dark" : "Pull for light"}
-      className="group flex cursor-grab touch-none flex-col items-center active:cursor-grabbing"
+      className="group -mx-2 flex cursor-grab touch-none flex-col items-center px-2 active:cursor-grabbing"
     >
       <motion.span
         className="w-[3px] bg-[radial-gradient(circle,#d9b779_38%,#7a5a2e_55%,transparent_62%)] [background-size:3px_3.5px]"
@@ -197,7 +197,7 @@ export function HangingLamp() {
   };
 
   return (
-    <div className="pointer-events-none fixed left-10 top-0 z-[60] hidden flex-col items-center [view-transition-name:lamp] xl:flex 2xl:left-16">
+    <div className="pointer-events-none fixed left-3 top-0 z-[60] flex origin-top max-sm:scale-[.8] flex-col items-center [view-transition-name:lamp] sm:left-5 xl:left-10 2xl:left-16">
       {/* ceiling cup: fixed, does not swing */}
       <span className="relative z-10 h-1.5 w-4 rounded-b-[5px] bg-[linear-gradient(90deg,#6f5228,#f0d49b_45%,#8a6a3a)]" />
 
@@ -265,41 +265,6 @@ export function HangingLamp() {
           </motion.div>
         </motion.div>
       </motion.div>
-    </div>
-  );
-}
-
-/** Compact lamp for inside the navbar (used below xl). */
-export function ThemeLamp({ className = "" }: { className?: string }) {
-  const { on, toggle } = useThemeToggle();
-  const { angle, push } = usePendulum();
-
-  const pull = (r?: DOMRect) => {
-    toggle(r).then(() => push(-80));
-  };
-
-  return (
-    <div className={`relative h-10 w-9 items-start justify-center [view-transition-name:nav-lamp] ${className}`}>
-      <motion.div style={{ rotate: angle, transformOrigin: "50% 0%" }} className="relative flex flex-col items-center">
-        <span className="h-1.5 w-px bg-[var(--muted)]" />
-        <button
-          type="button"
-          aria-label={on ? "Switch to dark mode" : "Switch to light mode"}
-          onClick={(e) => pull(e.currentTarget.getBoundingClientRect())}
-          className="cursor-pointer"
-        >
-          <Shade on={on} size={28} id="nav" />
-        </button>
-        <span
-          aria-hidden="true"
-          className={`pointer-events-none absolute left-1/2 top-[22px] h-16 w-24 -translate-x-1/2 bg-[radial-gradient(ellipse_at_top,rgba(252,211,77,0.45),transparent_70%)] transition-opacity duration-500 ${
-            on ? "opacity-100" : "opacity-0"
-          }`}
-        />
-      </motion.div>
-      <div className="absolute left-[calc(50%+10px)] top-full">
-        <PullCord length={20} on={on} onPull={pull} />
-      </div>
     </div>
   );
 }

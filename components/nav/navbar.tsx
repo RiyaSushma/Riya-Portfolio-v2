@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { animate, motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { nav } from "@/lib/data";
-import { ThemeLamp } from "@/components/ui/theme-lamp";
 
 /** JSX-tag brackets around a nav label (<About />): shown when active, peek in on hover. */
 function Bracket({ side, show }: { side: "open" | "close"; show: boolean }) {
@@ -103,8 +102,8 @@ export function Navbar() {
   return (
     <motion.header
       className={cn(
-        "fixed top-0 left-0 right-0 z-[55] px-3 transition-[padding] duration-500",
-        scrolled ? "py-3" : "py-5"
+        "fixed top-0 left-0 right-0 z-[55] pl-14 pr-3 transition-[padding] duration-500 sm:px-[4.5rem] 2xl:px-3",
+        scrolled ? "pt-4 pb-3" : "pt-6 pb-4"
       )}
       initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
@@ -144,7 +143,7 @@ export function Navbar() {
             R
           </span>
           {/* terminal-style path: riya.dev at the top, ~/section while reading */}
-          <span className="hidden items-center font-mono text-[13px] tracking-wider text-[var(--ink-2)] sm:inline-flex" aria-live="polite">
+          <span className="hidden items-center font-mono text-[13px] tracking-wider text-[var(--ink-2)] lg:inline-flex" aria-live="polite">
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
                 key={scrolled ? active || "home" : "brand"}
@@ -179,7 +178,7 @@ export function Navbar() {
                 onClick={(e) => handleNav(e, href)}
                 className={cn(
                   "group relative rounded-full text-sm transition-all duration-300",
-                  scrolled ? "px-3 py-2" : "px-4 py-2",
+                  scrolled ? "px-2.5 py-2 lg:px-3" : "px-2.5 py-2 lg:px-4",
                   isActive
                     ? "text-[var(--ink)]"
                     : "text-[var(--muted)] hover:text-[var(--ink-2)]"
@@ -203,13 +202,12 @@ export function Navbar() {
 
         {/* Right side: CTA + hamburger */}
         <div className="flex items-center gap-2">
-          <ThemeLamp className="flex xl:hidden" />
           <a
             href="#contact"
             onClick={(e) => handleNav(e, "#contact")}
             className={cn(
               "flex items-center gap-2 rounded-full border border-[var(--line-strong)] bg-[var(--ink)] text-sm text-[var(--bg)] transition-all duration-300 hover:border-[var(--violet)] hover:opacity-90",
-              "px-4 py-2"
+              "px-3 py-2 sm:px-4"
             )}
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
