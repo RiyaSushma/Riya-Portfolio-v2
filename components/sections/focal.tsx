@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { MotionValue, useMotionValueEvent } from "framer-motion";
-import { TOKEN_RANGES, TOTAL_CHARS, LINE_COUNT } from "@/lib/constants";
+import { TOKEN_RANGES, TOTAL_CHARS } from "@/lib/constants";
 
 const MARQUEE_ROW_1 = "BUILDING · THE WEB · SHIPPING FAST · NEXT.JS · ";
 const MARQUEE_ROW_2 = "FULL-STACK DEV · CLEAN CODE · OPEN TO WORK · NOIDA · ";
@@ -137,11 +137,6 @@ export function Focal({ scrollYProgress }: { scrollYProgress: MotionValue<number
             <div style={{ padding: "clamp(12px, 2.5vw, 16px) clamp(12px, 2.5vw, 20px)" }}>
               <pre style={{ fontFamily: "var(--font-jetbrains-mono), ui-monospace, monospace", fontSize: "clamp(11px, 3vw, 13px)", lineHeight: "1.85", margin: 0, whiteSpace: "pre-wrap", wordBreak: "break-word" }}>
                 <div style={{ display: "flex" }}>
-                  <div style={{ paddingRight: "clamp(8px, 2vw, 16px)", marginRight: "clamp(8px, 2vw, 16px)", borderRight: "1px solid rgb(var(--c-fg)/0.06)", color: "var(--code-gutter)", minWidth: "18px", textAlign: "right", userSelect: "none", lineHeight: "1.85", flexShrink: 0 }}>
-                    {Array.from({ length: LINE_COUNT }, (_, i) => (
-                      <div key={i}>{i + 1}</div>
-                    ))}
-                  </div>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     {TOKEN_RANGES.map((token, i) => {
                       if (charCount <= token.start) return null;
@@ -176,15 +171,27 @@ export function Focal({ scrollYProgress }: { scrollYProgress: MotionValue<number
             transform: `translateY(${(1 - captionOpacity) * 8}px)`, transition: "none",
           }}
         >
-          <p
-            className="font-serif"
+          {/* Highlighted availability pill: live dot + travelling gradient border */}
+          <div
+            className="relative mx-auto mb-3 inline-flex items-center gap-2.5 rounded-full px-4 py-2"
             style={{
-              fontSize: "clamp(18px, 2.2vw, 26px)", fontStyle: "italic",
-              color: "var(--ink)", letterSpacing: "-0.01em", marginBottom: "10px",
+              // --ok is reused by the beam gradient: point it at the brand pink so the pill stays violet/pink
+              ["--ok" as string]: "var(--pink)",
+              background: "linear-gradient(135deg, color-mix(in srgb, var(--violet) 18%, var(--bg)), color-mix(in srgb, var(--pink) 14%, var(--bg)))",
             }}
           >
-            Open to Full-Time Roles.
-          </p>
+            <span className="border-beam absolute inset-0" aria-hidden="true" />
+            <span className="relative flex size-2.5" aria-hidden="true">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full opacity-70" style={{ background: "var(--pink)" }} />
+              <span className="relative inline-flex size-2.5 rounded-full" style={{ background: "var(--pink)" }} />
+            </span>
+            <span
+              className="font-serif"
+              style={{ fontSize: "clamp(14px, 1.5vw, 18px)", fontStyle: "italic", color: "var(--ink)", letterSpacing: "-0.01em" }}
+            >
+              Open to <span className="grad-text">Full-Time Roles</span>.
+            </span>
+          </div>
           <p
             style={{
               fontFamily: "var(--font-jetbrains-mono)", fontSize: "10px",
@@ -199,13 +206,6 @@ export function Focal({ scrollYProgress }: { scrollYProgress: MotionValue<number
             <span>Noida</span>
           </p>
         </div>
-      </div>
-
-      {/* Top-left label */}
-      <div style={{ position: "absolute", top: "clamp(16px, 4vw, 36px)", left: "clamp(16px, 3vw, 44px)", zIndex: 15, opacity: labelOpacity, transform: `translateX(${(1 - Math.min(1, labelOpacity)) * -20}px)` }}>
-        <p style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: "10px", color: "var(--muted-2)", letterSpacing: "0.2em", textTransform: "uppercase" }}>
-          R / 01 · In Focus
-        </p>
       </div>
 
       {/* Top-right label */}

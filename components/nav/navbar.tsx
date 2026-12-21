@@ -78,7 +78,7 @@ export function Navbar() {
         className={cn(
           "relative mx-auto flex items-center justify-between rounded-full border transition-[max-width,padding,background-color,border-color] duration-500 ease-[cubic-bezier(.22,.61,.36,1)]",
           scrolled
-            ? "max-w-[840px] border-[var(--line-strong)] bg-[var(--surface)]/75 px-2 py-2 backdrop-blur-xl"
+            ? "max-w-[880px] border-[var(--line-strong)] bg-[var(--surface)]/75 px-3 py-3 backdrop-blur-xl"
             : "max-w-6xl border-[var(--line)] bg-[var(--surface)] px-3 py-3"
         )}
       >
@@ -100,7 +100,7 @@ export function Navbar() {
           <span
             className={cn(
               "flex items-center justify-center rounded-lg font-serif text-lg font-semibold italic transition-all duration-500",
-              scrolled ? "size-7 text-base" : "size-8"
+              "size-8"
             )}
             style={{ background: "var(--grad)", color: "#050508" }}
           >
@@ -142,7 +142,7 @@ export function Navbar() {
                 onClick={(e) => handleNav(e, href)}
                 className={cn(
                   "group relative rounded-full text-sm transition-all duration-300",
-                  scrolled ? "px-3 py-1.5 text-[13px]" : "px-4 py-2",
+                  scrolled ? "px-3 py-2" : "px-4 py-2",
                   isActive
                     ? "text-[var(--ink)]"
                     : "text-[var(--muted)] hover:text-[var(--ink-2)]"
@@ -172,7 +172,7 @@ export function Navbar() {
             onClick={(e) => handleNav(e, "#contact")}
             className={cn(
               "flex items-center gap-2 rounded-full border border-[var(--line-strong)] bg-[var(--ink)] text-sm text-[var(--bg)] transition-all duration-300 hover:border-[var(--violet)] hover:opacity-90",
-              scrolled ? "px-3 py-1.5" : "px-4 py-2"
+              "px-4 py-2"
             )}
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
