@@ -33,7 +33,7 @@ const LAYERS: { id: LayerId; name: string; kind: "frame" | "text" | "component";
   { id: "statement", name: "Statement", kind: "text", props: [["Font", "Instrument Serif"], ["Style", "Regular / Italic"], ["Fill", "Violet → Pink"], ["Role", "Full-Stack Engineer"]] },
   { id: "stats", name: "Impact / Stats", kind: "component", props: [["Variant", "Count-up"], ["Items", "4"], ["Source", "Resume, verified"], ["Motion", "ease-out 1.4s"]] },
   { id: "story", name: "Focus areas", kind: "frame", props: [["Layout", "Auto layout →"], ["Gap", "8"], ["Wrap", "On"], ["Chips", `${FOCUS.length}`]] },
-  { id: "education", name: "Education", kind: "frame", props: [["Degree", "B.Tech CSE"], ["CGPA", "8.49"], ["Year", "2023"], ["Uni", "AKTU"]] },
+  { id: "education", name: "Education", kind: "frame", props: [["Degree", "B.Tech CSE"], ["CGPA", "8.49"], ["Uni", "AKTU"]] },
   { id: "certs", name: "Certifications", kind: "frame", props: [["Items", `${CERTS.length}`], ["Issuers", "IIT-G, IBM"], ["Year", "2025"], ["Divider", "1px / 6%"]] },
 ];
 
@@ -372,7 +372,6 @@ export function About() {
                           <p className="mt-1 text-[13px] text-[var(--muted)]">Dr. APJ Abdul Kalam Technical University</p>
                           <div className="mt-3 flex gap-5 font-mono text-[11px] text-[var(--ink-2)]">
                             <span><span className="text-[var(--muted)]">CGPA </span>8.49</span>
-                            <span><span className="text-[var(--muted)]">Class of </span>2023</span>
                           </div>
                         </div>
                       </Frame>
