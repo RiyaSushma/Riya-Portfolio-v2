@@ -247,7 +247,7 @@ export function Hero() {
 
             {/* Photo clipped to oval shape */}
             <div className="hero-photo-wrap">
-              <Image src="/riya.avif" alt="Riya Gupta" fill className="object-cover object-top" priority />
+              <Image src="/riya.avif" alt="Riya" fill className="object-cover object-top" priority />
             </div>
 
             {/* Badge A - Full-Stack, top right */}

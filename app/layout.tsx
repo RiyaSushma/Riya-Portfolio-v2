@@ -28,13 +28,16 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://riya.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Riya | Full Stack Engineer & Angular Developer · Noida, India",
+  title: {
+    default: "Riya | Full Stack Engineer · Noida, India",
+    template: "%s | Riya",
+  },
   description:
-    "Full-stack software engineer with 2+ years building production SaaS features on BotPenguin, an AI chatbot platform serving 80,000+ businesses. Angular, React, Next.js, TypeScript, and Node.js. Based in Noida, India.",
+    "Full-stack software engineer with 2+ years building production SaaS features on BotPenguin, an AI chatbot platform serving 80,000+ businesses. React, Next.js, TypeScript, Node.js, and Angular. Based in Noida, India.",
   keywords: [
     "Riya",
     "Full Stack Engineer",
-    "Angular Developer",
+    "Next.js Developer",
     "React Developer",
     "TypeScript",
     "Node.js",
@@ -43,21 +46,23 @@ export const metadata: Metadata = {
     "Noida",
     "India",
   ],
-  authors: [{ name: "Riya" }],
+  authors: [{ name: "Riya", url: SITE_URL }],
   creator: "Riya",
   openGraph: {
     type: "website",
     locale: "en_IN",
     url: SITE_URL,
-    title: "Riya | Full Stack Engineer & Angular Developer",
+    title: "Riya | Full Stack Engineer",
     description:
-      "2+ years shipping production SaaS features with Angular, React, Next.js, TypeScript, and Node.js.",
+      "2+ years shipping production SaaS features with React, Next.js, TypeScript, Node.js, and Angular.",
     siteName: "Riya Portfolio",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Riya, Full Stack Engineer" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Riya | Full Stack Engineer & Angular Developer",
-    description: "Building SaaS platforms and AI-powered systems with Angular, TypeScript, and Node.js.",
+    title: "Riya | Full Stack Engineer",
+    images: ["/og.jpg"],
+    description: "Building SaaS platforms and AI-powered systems with React, Next.js, TypeScript, and Node.js.",
   },
   robots: {
     index: true,
@@ -72,9 +77,10 @@ const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Riya",
+  image: `${SITE_URL}/og.jpg`,
   jobTitle: "Associate Software Developer",
   description:
-    "Full-stack software engineer with 2+ years building production SaaS features on BotPenguin using Angular, React, Next.js, TypeScript, and Node.js.",
+    "Full-stack software engineer with 2+ years building production SaaS features on BotPenguin using React, Next.js, TypeScript, Node.js, and Angular.",
   url: SITE_URL,
   email: "riyasushma2019@gmail.com",
   address: {

@@ -315,3 +315,11 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .border-beam { animation: none; }
 }
+
+/* Keep Chrome's autofill from repainting form fields with its own grey/yellow fill */
+input:-webkit-autofill,
+textarea:-webkit-autofill {
+  -webkit-text-fill-color: var(--ink);
+  caret-color: var(--ink);
+  transition: background-color 9999s ease-out 0s;
+}

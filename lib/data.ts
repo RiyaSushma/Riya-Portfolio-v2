@@ -9,7 +9,7 @@ export const nav = [
 export const hero = {
   greeting: "Hi, I'm",
   name: "Riya",
-  roles: ["Full-Stack Engineer", "Angular Developer", "Next.js Developer", "AI/ML Engineer"],
+  roles: ["Full-Stack Engineer", "React Developer", "Next.js Developer", "AI/ML Engineer"],
   tagline: "2+ years building and scaling production SaaS features on BotPenguin, an AI chatbot platform serving 80,000+ businesses.",
   location: "Noida, India",
   email: "riyasushma2019@gmail.com",

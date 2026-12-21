@@ -189,8 +189,8 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 }
 
 const FIELD_BASE =
-  "w-full rounded-t-md border-0 border-b-2 bg-[var(--ink)]/[0.04] px-3 py-3 text-sm text-[var(--ink)] placeholder:text-[var(--muted)]/70 outline-none transition-colors duration-200 hover:bg-[var(--ink)]/[0.06] focus:bg-[var(--violet)]/[0.07] disabled:opacity-50";
-const FIELD_OK = "border-[var(--ink)]/25 hover:border-[var(--ink)]/45 focus:border-[var(--violet)]";
+  "w-full border-0 border-b-2 bg-transparent px-1 py-3 text-sm text-[var(--ink)] placeholder:text-[var(--muted-2)] outline-none transition-colors duration-200 disabled:opacity-50";
+const FIELD_OK = "border-[color-mix(in_srgb,var(--ink)_25%,transparent)] hover:border-[color-mix(in_srgb,var(--ink)_45%,transparent)] focus:border-[var(--violet)]";
 const FIELD_BAD = "border-[var(--err)]";
 
 const FIELDS: Field[] = ["name", "email", "message"];
@@ -424,7 +424,7 @@ export function Contact() {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="GitHub profile"
-                    className="w-11 h-11 rounded-xl flex items-center justify-center border border-[var(--ink)]/15 bg-[var(--ink)]/[0.04] text-[var(--ink)] hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--bg)] hover:-translate-y-0.5 transition-all duration-200"
+                    className="w-11 h-11 rounded-xl flex items-center justify-center border border-[var(--ink)]/15 bg-[color-mix(in_srgb,var(--ink)_4%,transparent)] text-[var(--ink)] hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--bg)] hover:-translate-y-0.5 transition-all duration-200"
                   >
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <path d="M12 .5C5.73.5.86 5.37.86 11.64c0 4.91 3.18 9.07 7.59 10.54.55.1.75-.24.75-.53v-1.85c-3.09.67-3.74-1.49-3.74-1.49-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.67.08-.67 1.11.08 1.69 1.14 1.69 1.14.99 1.69 2.6 1.2 3.23.92.1-.72.39-1.2.7-1.48-2.47-.28-5.06-1.23-5.06-5.49 0-1.21.43-2.2 1.14-2.98-.11-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.14a10.5 10.5 0 0 1 5.56 0c2.12-1.44 3.05-1.14 3.05-1.14.6 1.53.22 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.27-2.6 5.21-5.07 5.48.4.34.76 1.02.76 2.05v3.04c0 .3.2.64.76.53 4.4-1.47 7.58-5.63 7.58-10.54C23.14 5.37 18.27.5 12 .5Z" />
@@ -451,7 +451,7 @@ export function Contact() {
                 ) : (
                   <motion.form
                     key="form"
-                    className="flex flex-col gap-6 bg-[var(--surface)]/70 p-8 sm:p-10 lg:p-14"
+                    className="flex flex-col gap-6 bg-[color-mix(in_srgb,var(--surface)_70%,transparent)] p-8 sm:p-10 lg:p-14"
                     onSubmit={handleSubmit}
                     noValidate
                     initial={{ opacity: 0 }}
