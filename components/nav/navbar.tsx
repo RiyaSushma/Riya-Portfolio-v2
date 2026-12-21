@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-motion";
+import { animate, motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { nav } from "@/lib/data";
 import { ThemeLamp } from "@/components/ui/theme-lamp";
@@ -59,14 +59,29 @@ export function Navbar() {
   const handleNav = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     const id = href.replace("#", "");
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const el = document.getElementById(id);
     setMenuOpen(false);
+    if (!el) return;
+    setActive(id); // highlight right away instead of waiting for the scroll to arrive
+
+    const from = window.scrollY;
+    const to = id === "top" ? 0 : el.getBoundingClientRect().top + from;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      window.scrollTo({ top: to, behavior: "instant" });
+      return;
+    }
+    // Fixed-length tween: the page is several screens tall, native smooth scroll crawls across it
+    animate(from, to, {
+      duration: Math.min(0.9, 0.3 + Math.abs(to - from) / 9000),
+      ease: [0.65, 0, 0.35, 1],
+      onUpdate: (y) => window.scrollTo({ top: y, behavior: "instant" }),
+    });
   };
 
   return (
     <motion.header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 px-3 transition-[padding] duration-500",
+        "fixed top-0 left-0 right-0 z-[55] px-3 transition-[padding] duration-500",
         scrolled ? "py-3" : "py-5"
       )}
       initial={{ opacity: 0, y: -12 }}
