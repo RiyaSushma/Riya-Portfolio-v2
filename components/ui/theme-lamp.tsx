@@ -198,7 +198,7 @@ export function HangingLamp() {
   };
 
   return (
-    <div className="pointer-events-none fixed left-6 top-0 z-[60] hidden flex-col items-center [view-transition-name:lamp] xl:flex 2xl:left-10">
+    <div className="pointer-events-none fixed left-10 top-0 z-[60] hidden flex-col items-center [view-transition-name:lamp] xl:flex 2xl:left-16">
       {/* ceiling cup: fixed, does not swing */}
       <span className="relative z-10 h-1.5 w-4 rounded-b-[5px] bg-[linear-gradient(90deg,#6f5228,#f0d49b_45%,#8a6a3a)]" />
 
@@ -210,11 +210,21 @@ export function HangingLamp() {
       >
         <motion.div style={{ rotate: angle, transformOrigin: "50% 0%" }} className="relative flex flex-col items-center">
           {/* flex cord (swings from the cup) */}
-          <span className="h-10 w-px bg-gradient-to-r from-[#111] via-[#4a4650] to-[#111]" />
+          <span className="h-16 w-px bg-gradient-to-r from-[#111] via-[#4a4650] to-[#111]" />
 
           {/* hover nudge zone around the shade */}
           <div
-            className="pointer-events-auto"
+            role="button"
+            tabIndex={0}
+            aria-label={on ? "Switch to dark mode" : "Switch to light mode"}
+            className="pointer-events-auto cursor-pointer"
+            onClick={(e) => pull(e.currentTarget.getBoundingClientRect())}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                pull(e.currentTarget.getBoundingClientRect());
+              }
+            }}
             onMouseMove={(e) => {
               if (lastX.current !== null) {
                 const dx = e.clientX - lastX.current;
@@ -224,7 +234,7 @@ export function HangingLamp() {
             }}
             onMouseLeave={() => (lastX.current = null)}
           >
-            <Shade on={on} size={30} id="hang" />
+            <Shade on={on} size={42} id="hang" />
           </div>
 
           {/* light beam: brightest at the bulb, soft edges */}
@@ -233,7 +243,7 @@ export function HangingLamp() {
             initial={false}
             animate={{ opacity: on ? [0, 0.85, 0.3, 1, 0.7, 1] : 0 }}
             transition={{ duration: on ? 0.6 : 0.4, times: on ? [0, 0.12, 0.24, 0.4, 0.55, 1] : undefined }}
-            className="absolute left-1/2 top-[60px] h-[26vh] w-[15vw] max-w-[220px] -translate-x-1/2 bg-[linear-gradient(180deg,rgba(253,230,138,0.34),rgba(253,230,138,0.1)_45%,transparent_85%)] [clip-path:polygon(45%_0,55%_0,100%_100%,0_100%)] [mask-image:linear-gradient(90deg,transparent,#000_30%,#000_70%,transparent)]"
+            className="absolute left-1/2 top-[94px] h-[30vh] w-[15vw] max-w-[220px] -translate-x-1/2 bg-[linear-gradient(180deg,rgba(253,230,138,0.34),rgba(253,230,138,0.1)_45%,transparent_85%)] [clip-path:polygon(45%_0,55%_0,100%_100%,0_100%)] [mask-image:linear-gradient(90deg,transparent,#000_30%,#000_70%,transparent)]"
           >
             {on &&
               DUST.map((d, i) => (
@@ -250,9 +260,9 @@ export function HangingLamp() {
           {/* pull chain trails slightly behind the swing */}
           <motion.div
             style={{ rotate: cordLag, transformOrigin: "50% 0%" }}
-            className="pointer-events-auto absolute left-[calc(50%+9px)] top-[56px]"
+            className="pointer-events-auto absolute left-[calc(50%+12px)] top-[90px]"
           >
-            <PullCord length={20} on={on} onPull={pull} />
+            <PullCord length={24} on={on} onPull={pull} />
           </motion.div>
         </motion.div>
       </motion.div>
@@ -273,7 +283,14 @@ export function ThemeLamp({ className = "" }: { className?: string }) {
     <div className={`relative h-10 w-9 items-start justify-center [view-transition-name:nav-lamp] ${className}`}>
       <motion.div style={{ rotate: angle, transformOrigin: "50% 0%" }} className="relative flex flex-col items-center">
         <span className="h-1.5 w-px bg-[var(--muted)]" />
-        <Shade on={on} size={28} id="nav" />
+        <button
+          type="button"
+          aria-label={on ? "Switch to dark mode" : "Switch to light mode"}
+          onClick={(e) => pull(e.currentTarget.getBoundingClientRect())}
+          className="cursor-pointer"
+        >
+          <Shade on={on} size={28} id="nav" />
+        </button>
         <span
           aria-hidden="true"
           className={`pointer-events-none absolute left-1/2 top-[22px] h-16 w-24 -translate-x-1/2 bg-[radial-gradient(ellipse_at_top,rgba(252,211,77,0.45),transparent_70%)] transition-opacity duration-500 ${

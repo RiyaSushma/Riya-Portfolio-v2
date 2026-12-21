@@ -58,20 +58,6 @@ const PROJECTS = [
     github: "#",
     image: "/projects/text-sentiment-analysis.png",
   },
-  {
-    num: "04",
-    title: "DSA Visualizer",
-    category: "Frontend",
-    year: "2024",
-    description:
-      "An interactive canvas that animates sorting and graph algorithms step-by-step, built to teach myself and help others understand CS fundamentals.",
-    longDescription:
-      "A browser-based visualizer that renders sorting algorithms (bubble, merge, quick, heap) and graph traversals (BFS, DFS, Dijkstra) frame by frame on an HTML5 Canvas. Each step is logged in a side panel with the variable state at that instant. Built entirely in vanilla JavaScript, with the animation loop driven by requestAnimationFrame.",
-    stack: ["JavaScript", "Canvas API", "Algorithms"],
-    accent: "#2dd4bf",
-    github: "#",
-    image: "https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=900&q=70",
-  },
 ];
 
 // ── Project Detail Modal ──────────────────────────────────────────────────────

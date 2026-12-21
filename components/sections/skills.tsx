@@ -37,9 +37,9 @@ const SKILLS: { name: string; icon: React.ElementType; color: string; used: stri
   { name: "GraphQL",    icon: SiGraphql,        color: "#E10098", used: ["Shopify Order Limit"] },
   { name: "Redux",      icon: SiRedux,          color: "#764ABC", used: ["Food Ordering App"] },
   { name: "Laravel",    icon: SiLaravel,        color: "#FF2D20", used: ["Appfoster modules"] },
-  { name: "JavaScript", icon: IoLogoJavascript, color: "#e0b400", used: ["DSA Visualizer", "CMS backend"] },
+  { name: "JavaScript", icon: IoLogoJavascript, color: "#e0b400", used: ["CMS backend"] },
   { name: "NumPy",      icon: SiNumpy,          color: "#60a5fa", used: ["Data science (IBM)"] },
-  { name: "HTML5",      icon: FaHtml5,          color: "#E34F26", used: ["DSA Visualizer", "Every site"] },
+  { name: "HTML5",      icon: FaHtml5,          color: "#E34F26", used: ["Every site"] },
   { name: "CSS3",       icon: FaCss3Alt,        color: "#1572B6", used: ["Every site"] },
 ];
 
