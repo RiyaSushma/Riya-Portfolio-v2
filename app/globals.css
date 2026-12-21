@@ -59,6 +59,98 @@
   --dark-purple: #05010d;
   --pink-soft: #f472b6;
   --grad: linear-gradient(135deg, #a78bfa 0%, #ec4899 100%);
+  /* rgb channels used by Tailwind's white / black / panel (theme-aware) */
+  --c-fg: 255 255 255;
+  --c-bg: 5 5 8;
+  --c-panel: 11 11 14;
+  --c-panel-2: 15 14 21;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  /* warm paper, soft ink; brand violet/rose tuned for AA contrast on paper */
+  --bg: #fbf9f6;
+  --bg-2: #f3efe9;
+  --surface: #ffffff;
+  --surface-2: #f6f2ec;
+  --line: rgba(30, 24, 40, 0.08);
+  --line-strong: rgba(30, 24, 40, 0.14);
+  --ink: #1a1523;
+  --ink-2: #3f3849;
+  --muted: #6f667a;
+  --muted-2: #a49cab;
+  --violet: #6a42d8;
+  --violet-deep: #5631c2;
+  --pink: #c8336f;
+  --pink-soft: #b72a62;
+  --dark-grey: #fbf9f6;
+  --grad: linear-gradient(135deg, #6a42d8 0%, #c8336f 100%);
+  --c-fg: 26 21 35;
+  --c-bg: 251 249 246;
+  --c-panel: 255 255 255;
+  --c-panel-2: 246 242 236;
+  color-scheme: light;
+}
+
+/* Code tokens (riya.ts) */
+:root {
+  --code-kw: #a78bfa;
+  --code-ident: #eeeaff;
+  --code-punct: #c4badb;
+  --code-key: #f472b6;
+  --code-str: #86efac;
+  --code-arr: #fbbf24;
+  --code-comma: #6b7280;
+  --code-gutter: #3d3553;
+  --mq: 55%;          /* marquee text strength */
+  --ok: #86efac;
+  --linkedin: #3b8fe0;
+  --err: #fca5a5;
+}
+[data-theme="light"] {
+  --code-kw: #6a42d8;
+  --code-ident: #1a1523;
+  --code-punct: #5b5366;
+  --code-key: #c8336f;
+  --code-str: #15803d;
+  --code-arr: #b45309;
+  --code-comma: #8a8294;
+  --code-gutter: #b4adbd;
+  --mq: 22%;
+  --ok: #15803d;
+  --linkedin: #0a66c2;
+  --err: #b91c1c;
+}
+
+/* Brand accents: set --accent-base / --c-base / --t-base inline, read --accent / --c / --t.
+   In light mode they are deepened so pastel brand colours stay readable on paper. */
+.adapt {
+  --accent: var(--accent-base);
+  --c: var(--c-base);
+  --t: var(--t-base);
+}
+[data-theme="light"] .adapt {
+  --accent: color-mix(in srgb, var(--accent-base) 62%, #1a1523);
+  --c: color-mix(in srgb, var(--c-base) 68%, #1a1523);
+  --t: color-mix(in srgb, var(--t-base) 62%, #1a1523);
+}
+
+/* Theme switch: circular reveal from the lamp (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* the lamps live on their own layer so the reveal never hides them */
+::view-transition-group(lamp),
+::view-transition-group(nav-lamp),
+::view-transition-new(lamp),
+::view-transition-new(nav-lamp) {
+  animation: none;
+}
+::view-transition-old(lamp),
+::view-transition-old(nav-lamp) {
+  display: none;
 }
 
 * {
@@ -89,7 +181,7 @@ body {
 ::-webkit-scrollbar-track { background: var(--bg); }
 ::-webkit-scrollbar-thumb { background: var(--violet-deep); border-radius: 2px; }
 
-/* Horizontal scroll track — hide scrollbar visually */
+/* Horizontal scroll track - hide scrollbar visually */
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -127,7 +219,7 @@ body {
     display: flex; align-items: center; gap: 12px;
     padding: 14px 18px;
     border-radius: 18px;
-    background: rgba(20, 12, 35, 0.85);
+    background: color-mix(in srgb, var(--surface) 88%, transparent);
     border: 1px solid var(--line-strong);
     backdrop-filter: blur(14px);
     box-shadow: 0 18px 50px -20px rgba(0,0,0,0.7);
@@ -187,4 +279,39 @@ body {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Animated gradient border ("beam") that travels around a rounded box.
+   Usage: an absolutely positioned child with inset-0 + the parent's radius. */
+@property --beam-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.border-beam {
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--beam-angle),
+    transparent 0deg,
+    var(--violet) 40deg,
+    var(--pink) 80deg,
+    var(--ok) 120deg,
+    transparent 160deg,
+    transparent 180deg,
+    var(--violet) 220deg,
+    var(--pink) 260deg,
+    var(--ok) 300deg,
+    transparent 340deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: beam-spin 3.2s linear infinite;
+}
+@keyframes beam-spin {
+  to { --beam-angle: 360deg; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .border-beam { animation: none; }
 }

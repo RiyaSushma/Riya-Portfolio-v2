@@ -4,12 +4,28 @@ import { useEffect, useState } from "react";
 import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { nav } from "@/lib/data";
+import { ThemeLamp } from "@/components/ui/theme-lamp";
+
+/** JSX-tag brackets around a nav label (<About />): shown when active, peek in on hover. */
+function Bracket({ side, show }: { side: "open" | "close"; show: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "inline-block overflow-hidden whitespace-pre align-bottom font-mono text-[0.85em] text-[var(--violet)] transition-all duration-300",
+        show ? "max-w-[3ch] opacity-100" : "max-w-0 opacity-0 group-hover:max-w-[3ch] group-hover:opacity-60"
+      )}
+    >
+      {side === "open" ? "<" : " />"}
+    </span>
+  );
+}
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
-  const { scrollY } = useScroll();
+  const { scrollY, scrollYProgress } = useScroll();
 
   useMotionValueEvent(scrollY, "change", (v) => {
     setScrolled(v > 40);
@@ -50,16 +66,31 @@ export function Navbar() {
   return (
     <motion.header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        scrolled
-          ? "py-3 bg-[rgba(5,5,8,0.85)] backdrop-blur-xl"
-          : "py-5"
+        "fixed top-0 left-0 right-0 z-50 px-3 transition-[padding] duration-500",
+        scrolled ? "py-3" : "py-5"
       )}
       initial={{ opacity: 0, y: -12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6, ease: [0.22, 0.61, 0.36, 1] }}
     >
-      <div className="max-w-6xl mx-auto px-3 py-3 flex items-center justify-between rounded-[100px] border border-[var(--line)] bg-[var(--surface)]">
+      {/* Full width over the hero; shrinks into a floating capsule once scrolled */}
+      <div
+        className={cn(
+          "relative mx-auto flex items-center justify-between rounded-full border transition-[max-width,padding,background-color,border-color] duration-500 ease-[cubic-bezier(.22,.61,.36,1)]",
+          scrolled
+            ? "max-w-[840px] border-[var(--line-strong)] bg-[var(--surface)]/75 px-2 py-2 backdrop-blur-xl"
+            : "max-w-6xl border-[var(--line)] bg-[var(--surface)] px-3 py-3"
+        )}
+      >
+        {/* scroll progress, like a build bar along the capsule's bottom edge */}
+        <motion.span
+          aria-hidden="true"
+          className={cn(
+            "pointer-events-none absolute inset-x-6 -bottom-px h-px origin-left transition-opacity duration-500",
+            scrolled ? "opacity-100" : "opacity-0"
+          )}
+          style={{ scaleX: scrollYProgress, background: "var(--grad)" }}
+        />
         {/* Logo / Brand */}
         <a
           href="#top"
@@ -67,13 +98,35 @@ export function Navbar() {
           className="flex items-center gap-3 group"
         >
           <span
-            className="w-8 h-8 rounded-lg flex items-center justify-center text-lg font-serif italic font-semibold"
+            className={cn(
+              "flex items-center justify-center rounded-lg font-serif text-lg font-semibold italic transition-all duration-500",
+              scrolled ? "size-7 text-base" : "size-8"
+            )}
             style={{ background: "var(--grad)", color: "#050508" }}
           >
             R
           </span>
-          <span className="font-mono text-[13px] text-[var(--ink-2)] tracking-wider hidden sm:inline">
-            riya.dev
+          {/* terminal-style path: riya.dev at the top, ~/section while reading */}
+          <span className="hidden items-center font-mono text-[13px] tracking-wider text-[var(--ink-2)] sm:inline-flex" aria-live="polite">
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.span
+                key={scrolled ? active || "home" : "brand"}
+                initial={{ opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2 }}
+              >
+                {scrolled ? (
+                  <>
+                    <span className="text-[var(--muted)]">~/</span>
+                    <span className="text-[var(--violet)]">{active || "home"}</span>
+                  </>
+                ) : (
+                  "riya.dev"
+                )}
+              </motion.span>
+            </AnimatePresence>
+            <span className="ml-0.5 inline-block h-[1.05em] w-[2px] animate-pulse bg-[var(--violet)]" aria-hidden="true" />
           </span>
         </a>
 
@@ -88,7 +141,8 @@ export function Navbar() {
                 href={href}
                 onClick={(e) => handleNav(e, href)}
                 className={cn(
-                  "relative px-4 py-2 text-sm rounded-full transition-colors duration-200",
+                  "group relative rounded-full text-sm transition-all duration-300",
+                  scrolled ? "px-3 py-1.5 text-[13px]" : "px-4 py-2",
                   isActive
                     ? "text-[var(--ink)]"
                     : "text-[var(--muted)] hover:text-[var(--ink-2)]"
@@ -102,7 +156,9 @@ export function Navbar() {
                     transition={{ type: "spring", stiffness: 300, damping: 30 }}
                   />
                 )}
+                <Bracket side="open" show={isActive} />
                 {label}
+                <Bracket side="close" show={isActive} />
               </a>
             );
           })}
@@ -110,16 +166,20 @@ export function Navbar() {
 
         {/* Right side: CTA + hamburger */}
         <div className="flex items-center gap-2">
+          <ThemeLamp className="flex xl:hidden" />
           <a
             href="#contact"
             onClick={(e) => handleNav(e, "#contact")}
-            className="flex items-center gap-2 px-4 py-2 rounded-full border border-[var(--line-strong)] text-sm text-[var(--dark-grey)] hover:text-[var(--ink)] hover:border-[var(--violet)] transition-all duration-200 bg-[var(--ink)]"
+            className={cn(
+              "flex items-center gap-2 rounded-full border border-[var(--line-strong)] bg-[var(--ink)] text-sm text-[var(--bg)] transition-all duration-300 hover:border-[var(--violet)] hover:opacity-90",
+              scrolled ? "px-3 py-1.5" : "px-4 py-2"
+            )}
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
             <span className="font-mono text-xs tracking-widest uppercase">Available</span>
           </a>
 
-          {/* Hamburger — mobile only */}
+          {/* Hamburger - mobile only */}
           <button
             className="md:hidden w-10 h-10 flex items-center justify-center rounded-xl border border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink)] hover:border-[var(--line-strong)] transition-all duration-200"
             onClick={() => setMenuOpen((o) => !o)}

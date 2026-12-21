@@ -41,7 +41,7 @@ function Typewriter({ words }: { words: string[] }) {
 }
 
 // ── Hero Section ─────────────────────────────────────────────────────────────
-// Pure presentational component — scroll transforms are applied by TransitionZone.
+// Pure presentational component - scroll transforms are applied by TransitionZone.
 export function Hero() {
   return (
     <section
@@ -174,7 +174,7 @@ export function Hero() {
                 }}
                 className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full text-sm text-[var(--ink-2)] border border-[var(--line-strong)] hover:border-[var(--violet)] hover:text-[var(--ink)] transition-all duration-200"
               >
-                Get in touch
+                Get in Touch
               </a>
 
               {/* Social icons */}
@@ -184,7 +184,7 @@ export function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub"
-                  className="w-10 h-10 rounded-xl border border-[var(--line)] flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] hover:border-[var(--line-strong)] hover:-translate-y-0.5 transition-all duration-200"
+                  className="w-10 h-10 rounded-xl flex items-center justify-center border border-[var(--ink)]/15 bg-[var(--ink)]/[0.04] text-[var(--ink)] hover:border-[var(--ink)] hover:bg-[var(--ink)] hover:text-[var(--bg)] hover:-translate-y-0.5 transition-all duration-200"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M12 .5C5.73.5.86 5.37.86 11.64c0 4.91 3.18 9.07 7.59 10.54.55.1.75-.24.75-.53v-1.85c-3.09.67-3.74-1.49-3.74-1.49-.5-1.28-1.23-1.62-1.23-1.62-1.01-.69.08-.67.08-.67 1.11.08 1.69 1.14 1.69 1.14.99 1.69 2.6 1.2 3.23.92.1-.72.39-1.2.7-1.48-2.47-.28-5.06-1.23-5.06-5.49 0-1.21.43-2.2 1.14-2.98-.11-.28-.49-1.41.11-2.94 0 0 .93-.3 3.05 1.14a10.5 10.5 0 0 1 5.56 0c2.12-1.44 3.05-1.14 3.05-1.14.6 1.53.22 2.66.11 2.94.71.78 1.14 1.77 1.14 2.98 0 4.27-2.6 5.21-5.07 5.48.4.34.76 1.02.76 2.05v3.04c0 .3.2.64.76.53 4.4-1.47 7.58-5.63 7.58-10.54C23.14 5.37 18.27.5 12 .5Z" />
@@ -195,7 +195,7 @@ export function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn"
-                  className="w-10 h-10 rounded-xl border border-[var(--line)] flex items-center justify-center text-[var(--muted)] hover:text-[var(--ink)] hover:border-[var(--line-strong)] hover:-translate-y-0.5 transition-all duration-200"
+                  className="w-10 h-10 rounded-xl flex items-center justify-center border border-[var(--linkedin)]/30 bg-[var(--linkedin)]/10 text-[var(--linkedin)] hover:border-[var(--linkedin)] hover:bg-[var(--linkedin)] hover:text-snow hover:-translate-y-0.5 transition-all duration-200"
                 >
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
                     <path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.23 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.46c.98 0 1.77-.77 1.77-1.73V1.72C24 .77 23.21 0 22.23 0Z" />
@@ -250,7 +250,7 @@ export function Hero() {
               <Image src="/riya.avif" alt="Riya Gupta" fill className="object-cover object-top" priority />
             </div>
 
-            {/* Badge A — Full-Stack, top right */}
+            {/* Badge A - Full-Stack, top right */}
             <div className="hero-chip hero-chip-a">
               <span className="hero-chip__icon" style={{ background: "linear-gradient(135deg, #7c3aed, #a78bfa)" }}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -263,7 +263,7 @@ export function Hero() {
               </span>
             </div>
 
-            {/* Badge B — Software Dev, left middle */}
+            {/* Badge B - Software Dev, left middle */}
             <div className="hero-chip hero-chip-b">
               <span className="hero-chip__icon" style={{ background: "linear-gradient(135deg, #be185d, #ec4899)" }}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -276,7 +276,7 @@ export function Hero() {
               </span>
             </div>
 
-            {/* Badge C — AI/ML, bottom right */}
+            {/* Badge C - AI/ML, bottom right */}
             <div className="hero-chip hero-chip-c">
               <span className="hero-chip__icon" style={{ background: "linear-gradient(135deg, #22d3ee, #a78bfa)" }}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -295,16 +295,6 @@ export function Hero() {
         </div>
       </div>
 
-      {/* Scroll hint */}
-      <motion.div
-        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 font-mono text-[10px] tracking-widest uppercase text-[var(--muted)]"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.4, duration: 0.6 }}
-      >
-        <span>Scroll</span>
-        <div className="w-px h-10 bg-gradient-to-b from-[var(--violet)] to-transparent animate-pulse" />
-      </motion.div>
     </section>
   );
 }

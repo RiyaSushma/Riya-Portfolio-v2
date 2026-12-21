@@ -28,9 +28,9 @@ const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://riya.dev";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Riya — Full Stack Engineer & Angular Developer · Noida, India",
+  title: "Riya | Full Stack Engineer & Angular Developer · Noida, India",
   description:
-    "Frontend / Full Stack Developer with 1.5+ years building SaaS platforms and AI-powered systems. Specialising in Angular, React, TypeScript, Node.js, and Python. Based in Noida, India.",
+    "Full-stack software engineer with 2+ years building production SaaS features on BotPenguin, an AI chatbot platform serving 80,000+ businesses. Angular, React, Next.js, TypeScript, and Node.js. Based in Noida, India.",
   keywords: [
     "Riya",
     "Full Stack Engineer",
@@ -49,14 +49,14 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_IN",
     url: SITE_URL,
-    title: "Riya — Full Stack Engineer & Angular Developer",
+    title: "Riya | Full Stack Engineer & Angular Developer",
     description:
-      "1.5+ years shipping SaaS platforms and AI-powered features with Angular, TypeScript, Node.js, and React.",
+      "2+ years shipping production SaaS features with Angular, React, Next.js, TypeScript, and Node.js.",
     siteName: "Riya Portfolio",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Riya — Full Stack Engineer & Angular Developer",
+    title: "Riya | Full Stack Engineer & Angular Developer",
     description: "Building SaaS platforms and AI-powered systems with Angular, TypeScript, and Node.js.",
   },
   robots: {
@@ -74,7 +74,7 @@ const personSchema = {
   name: "Riya",
   jobTitle: "Associate Software Developer",
   description:
-    "Frontend / Full Stack Developer with 1.5+ years building SaaS platforms and AI-powered systems using Angular, TypeScript, Node.js, and React.",
+    "Full-stack software engineer with 2+ years building production SaaS features on BotPenguin using Angular, React, Next.js, TypeScript, and Node.js.",
   url: SITE_URL,
   email: "riyasushma2019@gmail.com",
   address: {
@@ -121,8 +121,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
+    <html lang="en" className="scroll-smooth" data-theme="dark" suppressHydrationWarning>
       <head>
+        {/* apply saved / system theme before paint to avoid a flash */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("theme");if(!t)t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t}catch(e){}`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}

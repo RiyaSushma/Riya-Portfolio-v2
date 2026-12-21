@@ -1,192 +1,210 @@
 "use client";
 
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useRef, useState } from "react";
+import Image from "next/image";
+import { AnimatePresence, motion, useScroll, useSpring } from "framer-motion";
 import { experiences } from "@/lib/data";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { SectionLabel } from "@/components/ui/section-label";
 
-// Brand colors for stack technology tags
+// Brand colours for stack chips
 const TECH_COLORS: Record<string, string> = {
-  "Angular 18":    "#DD0031",
-  "Angular":       "#DD0031",
-  "TypeScript":    "#3178C6",
-  "Node.js":       "#339933",
-  "GCP":           "#4285F4",
-  "Mixpanel":      "#9B6DD8",
-  "Shopify API":   "#7AB55C",
-  "Tailwind CSS":  "#06B6D4",
-  "Laravel":       "#FF2D20",
-  "Remix.js":      "#a78bfa",
-  "Prisma":        "#5A67D8",
-  "GraphQL":       "#E10098",
-  "Docker":        "#2496ED",
-  "PostgreSQL":    "#336791",
-  "MongoDB":       "#47A248",
-  "Python":        "#3776AB",
-  "Flask":         "#c4badb",
+  "Angular 18": "#DD0031",
+  Angular: "#DD0031",
+  NgRx: "#BA2BD2",
+  "Next.js": "var(--ink)",
+  "OAuth 2.0": "#EB5424",
+  TypeScript: "#3178C6",
+  "Node.js": "#339933",
+  GCP: "#4285F4",
+  Mixpanel: "#9B6DD8",
+  Shopify: "#7AB55C",
+  "Tailwind CSS": "#06B6D4",
+  Laravel: "#FF2D20",
+  "Remix.js": "#a78bfa",
+  Prisma: "#818cf8",
+  GraphQL: "#E10098",
 };
 
-function getBorderColor(type: string): string {
-  return type === "Full-time" ? "var(--violet)" : "var(--pink)";
+const VISIBLE = 4; // highlights shown before "Show all"
+
+type Exp = (typeof experiences)[number];
+
+// ── Node on the line (company logo) ──────────────────────────────────────────
+function Node({ exp }: { exp: Exp }) {
+  const full = exp.type === "Full-time";
+  return (
+    <motion.div
+      initial={{ scale: 0.6, opacity: 0 }}
+      whileInView={{ scale: 1, opacity: 1 }}
+      viewport={{ once: true, margin: "-35% 0px -35% 0px" }}
+      transition={{ type: "spring", stiffness: 300, damping: 22 }}
+      className={`relative z-10 grid size-12 place-items-center rounded-2xl border bg-panel p-1 ${
+        full ? "border-[var(--violet)]/50" : "border-white/10"
+      }`}
+      title={exp.company}
+    >
+      <span className="grid size-full place-items-center overflow-hidden rounded-xl bg-snow">
+        <Image src={exp.logo} alt={`${exp.company} logo`} width={26} height={26} unoptimized className="size-[26px] object-contain" />
+      </span>
+    </motion.div>
+  );
 }
 
-function getTagStyle(tech: string) {
-  const color = TECH_COLORS[tech];
-  if (color) {
-    return {
-      background: `${color}18`,
-      borderColor: `${color}44`,
-      color,
-    };
-  }
-  return {
-    background: "var(--surface-2)" as string,
-    borderColor: "rgba(255,255,255,0.1)" as string,
-    color: "var(--ink-2)" as string,
-  };
-}
-
-export function Experience() {
-  const [open, setOpen] = useState<string>(experiences[0].id);
+// ── Card ─────────────────────────────────────────────────────────────────────
+function Card({ exp, side }: { exp: Exp; side: "left" | "right" }) {
+  const [all, setAll] = useState(false);
+  const extra = exp.highlights.length - VISIBLE;
+  const list = all ? exp.highlights : exp.highlights.slice(0, VISIBLE);
 
   return (
-    <section id="experience" className="py-32">
-      <div className="max-w-6xl mx-auto px-6">
-        <AnimateIn className="mb-16">
+    <motion.article
+      initial={{ opacity: 0, x: side === "left" ? -40 : 40 }}
+      whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      className="rounded-3xl border border-white/[0.08] bg-panel p-6 transition-colors duration-300 hover:border-white/15 sm:p-7"
+    >
+      <p className="font-mono text-[10.5px] font-semibold uppercase italic tracking-[0.16em] text-[var(--violet)]">
+        <span className="md:hidden">{exp.period} · </span>
+        {exp.type}
+      </p>
+      <h3 className="mt-3 font-serif text-[clamp(22px,2.2vw,28px)] leading-tight text-white">{exp.role}</h3>
+      <p className="mt-1.5 flex items-center gap-2 text-sm text-[var(--ink-2)]">
+        <span className="size-1.5 rounded-full bg-[var(--pink)]" />
+        {exp.company}
+      </p>
+
+      <ul className="mt-5 space-y-2.5">
+        <AnimatePresence initial={false}>
+          {list.map((h, i) => (
+            <motion.li
+              key={h}
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.3, delay: i >= VISIBLE ? (i - VISIBLE) * 0.03 : 0 }}
+              className="flex gap-3 overflow-hidden text-[13.5px] leading-relaxed text-[var(--ink-2)]/85"
+            >
+              <span className="mt-2 size-1 shrink-0 rounded-full bg-[var(--violet)]" />
+              {h}
+            </motion.li>
+          ))}
+        </AnimatePresence>
+      </ul>
+
+      {extra > 0 && (
+        <button
+          type="button"
+          onClick={() => setAll((v) => !v)}
+          className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-[var(--violet)] transition-colors hover:text-white"
+        >
+          {all ? "Show less" : `Show all ${exp.highlights.length}`}
+          <svg
+            width="10"
+            height="10"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2.5"
+            className={`transition-transform duration-300 ${all ? "rotate-180" : ""}`}
+            aria-hidden="true"
+          >
+            <path d="m6 9 6 6 6-6" />
+          </svg>
+        </button>
+      )}
+
+      <div className="mt-5 flex flex-wrap gap-1.5 border-t border-white/[0.06] pt-5">
+        {exp.stack.map((s) => {
+          const c = TECH_COLORS[s] ?? "var(--ink-2)";
+          return (
+            <span
+              key={s}
+              style={{ ["--t-base" as string]: c }}
+              className="adapt rounded-full border border-[var(--t)]/35 px-2.5 py-1 font-mono text-[10.5px] text-[var(--t)]"
+            >
+              {s}
+            </span>
+          );
+        })}
+      </div>
+    </motion.article>
+  );
+}
+
+// ── Date marker on the opposite side ─────────────────────────────────────────
+function DateSide({ exp, align }: { exp: Exp; align: "left" | "right" }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 12 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-80px" }}
+      transition={{ duration: 0.6, delay: 0.15 }}
+      className={`hidden pt-3 md:block ${align === "right" ? "text-right" : "text-left"}`}
+    >
+      <p className="font-serif text-[clamp(22px,2.4vw,32px)] italic leading-none text-white/80">{exp.period}</p>
+      <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[var(--muted)]">{exp.company}</p>
+    </motion.div>
+  );
+}
+
+// ── Section ──────────────────────────────────────────────────────────────────
+export function Experience() {
+  const lineRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: lineRef, offset: ["start 65%", "end 55%"] });
+  const fill = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
+
+  return (
+    <section id="experience" className="py-20 sm:py-24">
+      <div className="mx-auto max-w-6xl px-6">
+        <AnimateIn className="mb-12 sm:mb-16">
           <SectionLabel index="02" label="Experience" />
-          <h2 className="font-serif text-[clamp(36px,5vw,72px)] leading-[1] tracking-tight mt-4">
-            Where I&apos;ve <span className="grad-text italic">shipped</span>.
+          <h2 className="mt-4 font-serif text-[clamp(36px,5vw,72px)] leading-[1] tracking-tight">
+            Where I’ve <span className="grad-text italic">Shipped</span>.
           </h2>
         </AnimateIn>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-8">
-          {/* Company selector */}
-          <AnimateIn
-            delay={0.1}
-            className="flex flex-row lg:flex-col gap-2 overflow-x-auto pb-2 lg:pb-0"
-          >
-            {experiences.map((exp) => {
-              const isOpen = open === exp.id;
-              const accentColor = getBorderColor(exp.type);
+        <div ref={lineRef} className="relative">
+          {/* straight line: track + scroll-driven fill */}
+          <div aria-hidden="true" className="absolute bottom-0 left-6 top-0 w-px -translate-x-1/2 bg-white/[0.08] md:left-1/2" />
+          <motion.div
+            aria-hidden="true"
+            style={{ scaleY: fill }}
+            className="absolute bottom-0 left-6 top-0 w-px origin-top -translate-x-1/2 bg-gradient-to-b from-[var(--violet)] via-[var(--pink)] to-[var(--violet)] md:left-1/2"
+          />
+
+          <ol className="space-y-12 md:space-y-20">
+            {experiences.map((exp, i) => {
+              const left = i % 2 === 0;
               return (
-                <button
+                <li
                   key={exp.id}
-                  onClick={() => setOpen(exp.id)}
-                  style={{
-                    borderLeft: `3px solid ${isOpen ? accentColor : "rgba(255,255,255,0.06)"}`,
-                  }}
-                  className={`text-left px-4 py-3 rounded-xl border transition-all duration-200 flex-shrink-0 lg:flex-shrink ${
-                    isOpen
-                      ? "bg-[var(--surface-2)] border-[var(--line-strong)] text-[var(--ink)]"
-                      : "border-[var(--line)] text-[var(--muted)] hover:text-[var(--ink-2)] hover:border-[var(--line-strong)]"
-                  }`}
+                  className="grid grid-cols-[48px_1fr] items-start gap-x-5 md:grid-cols-[1fr_48px_1fr] md:gap-x-10"
                 >
-                  <div className="flex items-center gap-3">
-                    {/* Company monogram */}
-                    <span
-                      className="w-8 h-8 rounded-lg flex items-center justify-center text-sm font-serif italic flex-shrink-0"
-                      style={{
-                        background: isOpen ? `${accentColor === "var(--violet)" ? "#a78bfa" : "#ec4899"}18` : "rgba(255,255,255,0.04)",
-                        color: isOpen ? accentColor : "var(--muted)",
-                        border: `1px solid ${isOpen ? (accentColor === "var(--violet)" ? "rgba(167,139,250,0.3)" : "rgba(236,72,153,0.3)") : "rgba(255,255,255,0.06)"}`,
-                      }}
-                    >
-                      {exp.company[0]}
-                    </span>
-                    <div>
-                      <div className="text-sm font-medium whitespace-nowrap">{exp.company}</div>
-                      <div className="font-mono text-[10px] tracking-wider text-[var(--muted)] mt-0.5 uppercase">
-                        {exp.type}
-                      </div>
+                  {/* left column (desktop) */}
+                  <div className="hidden md:block">
+                    {left ? <Card exp={exp} side="left" /> : <DateSide exp={exp} align="right" />}
+                  </div>
+
+                  {/* node */}
+                  <div className="sticky top-28 flex justify-center pt-2">
+                    <Node exp={exp} />
+                  </div>
+
+                  {/* right column (desktop) / only column (mobile) */}
+                  <div>
+                    <div className="md:hidden">
+                      <Card exp={exp} side="right" />
+                    </div>
+                    <div className="hidden md:block">
+                      {left ? <DateSide exp={exp} align="left" /> : <Card exp={exp} side="right" />}
                     </div>
                   </div>
-                </button>
+                </li>
               );
             })}
-          </AnimateIn>
-
-          {/* Detail panel */}
-          <AnimateIn delay={0.2}>
-            <AnimatePresence mode="wait">
-              {experiences
-                .filter((e) => e.id === open)
-                .map((exp) => {
-                  const accentColor = getBorderColor(exp.type);
-                  return (
-                    <motion.div
-                      key={exp.id}
-                      initial={{ opacity: 0, x: 12 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      exit={{ opacity: 0, x: -12 }}
-                      transition={{ duration: 0.3, ease: [0.22, 0.61, 0.36, 1] }}
-                      className="surface-card overflow-hidden"
-                    >
-                      {/* Accent gradient strip at top */}
-                      <div
-                        style={{
-                          height: "2px",
-                          background: `linear-gradient(90deg, ${accentColor === "var(--violet)" ? "rgba(167,139,250,0.7)" : "rgba(236,72,153,0.7)"}, transparent 70%)`,
-                        }}
-                      />
-
-                      <div className="p-5 sm:p-8">
-                        <div className="flex flex-wrap items-start justify-between gap-4 mb-3">
-                          <div>
-                            <h3 className="font-serif text-2xl text-[var(--ink)]">{exp.role}</h3>
-                            <p className="text-[var(--violet)] text-sm mt-1">{exp.company}</p>
-                            {/* Stat row */}
-                            <p
-                              className="mono-label mt-2"
-                              style={{ color: accentColor === "var(--violet)" ? "var(--muted)" : "var(--muted)" }}
-                            >
-                              {exp.type}
-                              {exp.stack.length > 0 && (
-                                <> · {exp.stack.slice(0, 2).join(" · ")}</>
-                              )}
-                            </p>
-                          </div>
-                          <span className="font-mono text-xs text-[var(--muted)] bg-[var(--surface-2)] px-3 py-1.5 rounded-full border border-[var(--line)] whitespace-nowrap">
-                            {exp.period}
-                          </span>
-                        </div>
-
-                        <ul className="space-y-3 mb-8 mt-6">
-                          {exp.highlights.map((h, i) => (
-                            <li
-                              key={i}
-                              className="flex items-start gap-3 text-sm text-[var(--ink-2)] leading-relaxed"
-                            >
-                              <span
-                                className="mt-1.5 w-1 h-1 rounded-full flex-shrink-0"
-                                style={{ background: accentColor === "var(--violet)" ? "var(--violet)" : "var(--pink)" }}
-                              />
-                              {h}
-                            </li>
-                          ))}
-                        </ul>
-
-                        {/* Brand-colored stack tags */}
-                        <div className="flex flex-wrap gap-2 pt-6 border-t border-[var(--line)]">
-                          {exp.stack.map((s) => {
-                            const tagStyle = getTagStyle(s);
-                            return (
-                              <span
-                                key={s}
-                                className="font-mono text-[11px] px-3 py-1.5 rounded-full border"
-                                style={tagStyle}
-                              >
-                                {s}
-                              </span>
-                            );
-                          })}
-                        </div>
-                      </div>
-                    </motion.div>
-                  );
-                })}
-            </AnimatePresence>
-          </AnimateIn>
+          </ol>
         </div>
       </div>
     </section>

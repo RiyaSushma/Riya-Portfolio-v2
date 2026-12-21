@@ -12,7 +12,7 @@ import { Focal } from "@/components/sections/focal";
 // 0.30 → 1.00  Focal animates       (~178vh of scroll)
 //
 // The hero layer (z-50) covers focal (z-10) entirely at scale=1.
-// As hero shrinks, focal is revealed — it was always underneath.
+// As hero shrinks, focal is revealed - it was always underneath.
 
 export function TransitionZone() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -39,7 +39,7 @@ export function TransitionZone() {
   return (
     <div ref={containerRef} style={{ height: "350vh", position: "relative" }}>
 
-      {/* ── Layer 1: Focal — always underneath at z-10 ────────────────── */}
+      {/* ── Layer 1: Focal - always underneath at z-10 ────────────────── */}
       <div
         style={{
           position: "sticky",
@@ -52,7 +52,7 @@ export function TransitionZone() {
         <Focal scrollYProgress={scrollYProgress} />
       </div>
 
-      {/* ── Layer 2: Hero — covers focal entirely at scroll=0 ─────────── */}
+      {/* ── Layer 2: Hero - covers focal entirely at scroll=0 ─────────── */}
       {/* marginTop: -100vh pulls it back to overlap layer 1 exactly       */}
       <div
         style={{

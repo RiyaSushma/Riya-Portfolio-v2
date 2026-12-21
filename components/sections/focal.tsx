@@ -4,8 +4,8 @@ import { useState } from "react";
 import { MotionValue, useMotionValueEvent } from "framer-motion";
 import { TOKEN_RANGES, TOTAL_CHARS, LINE_COUNT } from "@/lib/constants";
 
-const MARQUEE_ROW_1 = "BUILDING · THE WEB · SHIPPING FAST · ML ENGINEER · ";
-const MARQUEE_ROW_2 = "FULL-STACK DEV · CLEAN CODE · OPEN TO WORK · NEW DELHI · ";
+const MARQUEE_ROW_1 = "BUILDING · THE WEB · SHIPPING FAST · NEXT.JS · ";
+const MARQUEE_ROW_2 = "FULL-STACK DEV · CLEAN CODE · OPEN TO WORK · NOIDA · ";
 
 export function Focal({ scrollYProgress }: { scrollYProgress: MotionValue<number> }) {
   const [p, setP] = useState(0);
@@ -34,7 +34,7 @@ export function Focal({ scrollYProgress }: { scrollYProgress: MotionValue<number
         background: "var(--bg)",
       }}
     >
-      {/* Marquee row 1 — scrolls LEFT */}
+      {/* Marquee row 1 - scrolls LEFT */}
       <div
         style={{
           position: "absolute", top: "36%", left: 0, right: 0,
@@ -50,7 +50,7 @@ export function Focal({ scrollYProgress }: { scrollYProgress: MotionValue<number
             transform: `translateX(${marqueeShift}vw)`,
             letterSpacing: "-0.02em", lineHeight: 1, userSelect: "none",
             willChange: "transform",
-            background: "linear-gradient(135deg, rgba(167,139,250,0.55) 0%, rgba(236,72,153,0.48) 100%)",
+            backgroundImage: "linear-gradient(135deg, color-mix(in srgb, var(--violet) var(--mq), transparent) 0%, color-mix(in srgb, var(--pink) var(--mq), transparent) 100%)",
             WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
           }}
         >
@@ -58,7 +58,7 @@ export function Focal({ scrollYProgress }: { scrollYProgress: MotionValue<number
         </div>
       </div>
 
-      {/* Marquee row 2 — scrolls RIGHT */}
+      {/* Marquee row 2 - scrolls RIGHT */}
       <div
         style={{
           position: "absolute", top: "54%", left: 0, right: 0,
@@ -74,7 +74,7 @@ export function Focal({ scrollYProgress }: { scrollYProgress: MotionValue<number
             transform: `translateX(${-marqueeShift}vw)`,
             letterSpacing: "-0.02em", lineHeight: 1, userSelect: "none",
             willChange: "transform",
-            background: "linear-gradient(135deg, rgba(236,72,153,0.48) 0%, rgba(167,139,250,0.55) 100%)",
+            backgroundImage: "linear-gradient(135deg, color-mix(in srgb, var(--pink) var(--mq), transparent) 0%, color-mix(in srgb, var(--violet) var(--mq), transparent) 100%)",
             WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent", backgroundClip: "text",
           }}
         >
@@ -110,7 +110,7 @@ export function Focal({ scrollYProgress }: { scrollYProgress: MotionValue<number
       {/* Ambient glows */}
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 55% 75% at 96% 52%, rgba(180,40,110,0.28) 0%, transparent 65%)", pointerEvents: "none", zIndex: 2 }} />
       <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 40% 60% at 2% 50%, rgba(80,40,160,0.18) 0%, transparent 70%)", pointerEvents: "none", zIndex: 2 }} />
-      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 50% 60% at center, transparent 0%, rgba(5,5,8,0.55) 100%)", pointerEvents: "none", zIndex: 3 }} />
+      <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse 50% 60% at center, transparent 0%, rgb(var(--c-bg)/0.55) 100%)", pointerEvents: "none", zIndex: 3 }} />
 
       {/* Center composition */}
       <div style={{ position: "relative", zIndex: 10, display: "flex", flexDirection: "column", alignItems: "center", gap: "20px" }}>
@@ -119,13 +119,13 @@ export function Focal({ scrollYProgress }: { scrollYProgress: MotionValue<number
         <div style={{ opacity: codeOpacity, willChange: "opacity" }}>
           <div
             style={{
-              width: "clamp(280px, 34vw, 420px)", borderRadius: "14px",
-              overflow: "hidden", border: "1px solid rgba(255,255,255,0.07)", background: "#080611",
+              width: "min(calc(100vw - 32px), 540px)", borderRadius: "14px",
+              overflow: "hidden", border: "1px solid rgb(var(--c-fg)/0.07)", background: "var(--surface)",
             }}
             role="img"
             aria-label="Code snippet introducing Riya"
           >
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", padding: "10px 16px", borderBottom: "1px solid rgba(255,255,255,0.06)", background: "#0c0918" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", padding: "10px 16px", borderBottom: "1px solid rgb(var(--c-fg)/0.06)", background: "var(--surface-2)" }}>
               <span style={{ width: "11px", height: "11px", borderRadius: "50%", background: "#ff5f57", display: "inline-block" }} />
               <span style={{ width: "11px", height: "11px", borderRadius: "50%", background: "#febc2e", display: "inline-block" }} />
               <span style={{ width: "11px", height: "11px", borderRadius: "50%", background: "#28c840", display: "inline-block" }} />
@@ -134,10 +134,10 @@ export function Focal({ scrollYProgress }: { scrollYProgress: MotionValue<number
               </span>
             </div>
 
-            <div style={{ padding: "16px 20px" }}>
-              <pre style={{ fontFamily: "var(--font-jetbrains-mono), ui-monospace, monospace", fontSize: "12.5px", lineHeight: "1.85", margin: 0 }}>
+            <div style={{ padding: "clamp(12px, 2.5vw, 16px) clamp(12px, 2.5vw, 20px)" }}>
+              <pre style={{ fontFamily: "var(--font-jetbrains-mono), ui-monospace, monospace", fontSize: "clamp(11px, 3vw, 13px)", lineHeight: "1.85", margin: 0, whiteSpace: "pre-wrap", wordBreak: "break-word" }}>
                 <div style={{ display: "flex" }}>
-                  <div style={{ paddingRight: "16px", marginRight: "16px", borderRight: "1px solid rgba(255,255,255,0.06)", color: "#3d3553", minWidth: "18px", textAlign: "right", userSelect: "none", lineHeight: "1.85", flexShrink: 0 }}>
+                  <div style={{ paddingRight: "clamp(8px, 2vw, 16px)", marginRight: "clamp(8px, 2vw, 16px)", borderRight: "1px solid rgb(var(--c-fg)/0.06)", color: "var(--code-gutter)", minWidth: "18px", textAlign: "right", userSelect: "none", lineHeight: "1.85", flexShrink: 0 }}>
                     {Array.from({ length: LINE_COUNT }, (_, i) => (
                       <div key={i}>{i + 1}</div>
                     ))}
@@ -169,7 +169,7 @@ export function Focal({ scrollYProgress }: { scrollYProgress: MotionValue<number
           </div>
         </div>
 
-        {/* Caption — replaced "this is me." with actionable statement */}
+        {/* Caption - replaced "this is me." with actionable statement */}
         <div
           style={{
             textAlign: "center", opacity: captionOpacity,
@@ -183,42 +183,42 @@ export function Focal({ scrollYProgress }: { scrollYProgress: MotionValue<number
               color: "var(--ink)", letterSpacing: "-0.01em", marginBottom: "10px",
             }}
           >
-            — open to full-time roles.
+            Open to Full-Time Roles.
           </p>
           <p
             style={{
               fontFamily: "var(--font-jetbrains-mono)", fontSize: "10px",
               color: "var(--muted)", letterSpacing: "0.22em", textTransform: "uppercase",
-              display: "flex", alignItems: "center", justifyContent: "center", gap: "10px",
+              display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "center", gap: "6px 10px", padding: "0 16px",
             }}
           >
-            <span>Full-Stack Dev</span>
+            <span>Full-Stack Engineer</span>
             <span style={{ color: "var(--violet)", fontSize: "8px" }}>·</span>
-            <span>ML Engineer</span>
+            <span>Next.js</span>
             <span style={{ color: "var(--pink)", fontSize: "8px" }}>·</span>
-            <span>New Delhi</span>
+            <span>Noida</span>
           </p>
         </div>
       </div>
 
       {/* Top-left label */}
-      <div style={{ position: "absolute", top: "36px", left: "44px", zIndex: 15, opacity: labelOpacity, transform: `translateX(${(1 - Math.min(1, labelOpacity)) * -20}px)` }}>
+      <div style={{ position: "absolute", top: "clamp(16px, 4vw, 36px)", left: "clamp(16px, 3vw, 44px)", zIndex: 15, opacity: labelOpacity, transform: `translateX(${(1 - Math.min(1, labelOpacity)) * -20}px)` }}>
         <p style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: "10px", color: "var(--muted-2)", letterSpacing: "0.2em", textTransform: "uppercase" }}>
-          R / 01 — In Focus
+          R / 01 · In Focus
         </p>
       </div>
 
       {/* Top-right label */}
-      <div style={{ position: "absolute", top: "36px", right: "44px", zIndex: 15, opacity: labelOpacity, transform: `translateX(${(1 - Math.min(1, labelOpacity)) * 20}px)`, textAlign: "right" }}>
+      <div style={{ position: "absolute", top: "clamp(16px, 4vw, 36px)", right: "clamp(16px, 3vw, 44px)", zIndex: 15, opacity: labelOpacity, transform: `translateX(${(1 - Math.min(1, labelOpacity)) * 20}px)`, textAlign: "right" }}>
         <p style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: "10px", color: "var(--muted-2)", letterSpacing: "0.2em", textTransform: "uppercase" }}>
           Portfolio &apos;26
         </p>
       </div>
 
       {/* Bottom-right label */}
-      <div style={{ position: "absolute", bottom: "36px", right: "44px", zIndex: 15, opacity: captionOpacity, textAlign: "right" }}>
+      <div style={{ position: "absolute", bottom: "clamp(16px, 4vw, 36px)", right: "clamp(16px, 3vw, 44px)", zIndex: 15, opacity: captionOpacity, textAlign: "right" }}>
         <p style={{ fontFamily: "var(--font-jetbrains-mono)", fontSize: "10px", color: "var(--muted-2)", letterSpacing: "0.18em", textTransform: "uppercase" }}>
-          Riya — Associate SWE
+          Riya · Associate SWE
         </p>
       </div>
 
@@ -235,8 +235,8 @@ export function Focal({ scrollYProgress }: { scrollYProgress: MotionValue<number
       />
 
       {/* Side lines */}
-      <div style={{ position: "absolute", left: "44px", top: "60px", bottom: "60px", width: "1px", background: "linear-gradient(to bottom, transparent, rgba(167,139,250,0.15) 30%, rgba(167,139,250,0.15) 70%, transparent)", opacity: labelOpacity, zIndex: 15 }} />
-      <div style={{ position: "absolute", right: "44px", top: "60px", bottom: "60px", width: "1px", background: "linear-gradient(to bottom, transparent, rgba(236,72,153,0.15) 30%, rgba(236,72,153,0.15) 70%, transparent)", opacity: labelOpacity, zIndex: 15 }} />
+      <div style={{ position: "absolute", left: "clamp(8px, 2vw, 44px)", top: "60px", bottom: "60px", width: "1px", background: "linear-gradient(to bottom, transparent, rgba(167,139,250,0.15) 30%, rgba(167,139,250,0.15) 70%, transparent)", opacity: labelOpacity, zIndex: 15 }} />
+      <div style={{ position: "absolute", right: "clamp(8px, 2vw, 44px)", top: "60px", bottom: "60px", width: "1px", background: "linear-gradient(to bottom, transparent, rgba(236,72,153,0.15) 30%, rgba(236,72,153,0.15) 70%, transparent)", opacity: labelOpacity, zIndex: 15 }} />
     </div>
   );
 }
